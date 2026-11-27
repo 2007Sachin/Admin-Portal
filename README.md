@@ -1,73 +1,48 @@
-# React + TypeScript + Vite
+# Pathwisse Principal Module: Prototype
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A clickable V1 prototype of the institution-head view for Pathwisse: one place for a principal to see academic health, student risk, faculty load and placement readiness, and act on it.
 
-Currently, two official plugins are available:
+All data is fictional sample data for a made-up institute (`src/data.ts`).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```mermaid
+flowchart LR
+    L[Login] --> D[Dashboard<br/>institution health score]
+    D --> DP[Departments<br/>drill-down]
+    D --> SR[Students at risk]
+    D --> FW[Faculty workload]
+    D --> AO[Academic ops]
+    D --> CR[Career readiness]
+    D --> AB[Action board]
+    AB --> RP[Reports + preview]
+    D --> AN[Announcements]
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Screens
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Route | Purpose |
+| --- | --- |
+| `/` | Institution health score with academic, engagement, placement and operations sub-scores |
+| `/departments`, `/departments/:id` | Department health, risk and placement readiness, with drill-down |
+| `/students` | Students at risk |
+| `/faculty` | Faculty workload |
+| `/academics` | Timetable, assignments and quiz performance |
+| `/career` | Placement readiness |
+| `/actions` | Follow-ups to assign and track |
+| `/reports`, `/reports/preview` | Report builder and preview |
+| `/announcements`, `/settings` | Communication and configuration |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Tech stack
+
+React, TypeScript, Vite · React Router · Recharts · Lucide icons
+
+## Run locally
+
+```bash
+npm install
+npm run dev
 ```
+
+## Product notes
+
+- The dashboard leads with one health score and its sub-scores so a principal can see where to look before reading detail.
+- Every view ends in an action or a report, because a dashboard that only informs rarely changes what happens next.
